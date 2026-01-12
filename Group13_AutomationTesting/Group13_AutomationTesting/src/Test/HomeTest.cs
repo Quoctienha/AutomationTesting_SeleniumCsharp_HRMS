@@ -19,13 +19,18 @@ namespace Group13_AutomationTesting.src.Test
         [Test]
         public void Test_GoToLoginPage()
         {
+            //home page--------------------------------------
             HomePage homePage = new HomePage(driver);
             Thread.Sleep(2000);
-            homePage.GoToLoginPage();
+
+            //Login page-------------------------------------
+            LoginPage loginPage = homePage.GoToLoginPage();
             Thread.Sleep(2000);
             //Assert
-            Assert.That(homePage.Driver.Url, Is.EqualTo("https://sote-next-gen-hrm-front-end.vercel.app/login"));
-            Console.WriteLine(homePage.CaptureScreenshot("Test_GoToLoginPage"));
+            Assert.That(loginPage.Driver.Url, Is.EqualTo("https://sote-next-gen-hrm-front-end.vercel.app/login"));
+
+            //Screenshot
+            Console.WriteLine(loginPage.CaptureScreenshot($"Test_GoToLoginPage_{browser}"));
 
         }
     }

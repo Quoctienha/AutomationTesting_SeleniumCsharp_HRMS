@@ -13,11 +13,21 @@ namespace Group13_AutomationTesting.src.PageObject
         [FindsBy(How = How.XPath, Using = "//header/div[@class='header-user-section']/button")]
         private IWebElement GoToLoginBtn;
 
+        [FindsBy(How = How.XPath, Using = "//span[@class='header-user-role']")]
+        private IWebElement userRole;
+
+
         public HomePage(IWebDriver driver) : base(driver) { }
 
-        public void GoToLoginPage()
+        public LoginPage GoToLoginPage()
         {
             ClickElement(GoToLoginBtn);
+            return new LoginPage(driver);
+        }
+
+        public string GetUserRole()
+        {
+            return userRole.Text;
         }
         
     }

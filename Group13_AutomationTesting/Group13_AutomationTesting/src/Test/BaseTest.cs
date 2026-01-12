@@ -3,6 +3,7 @@ using NUnit.Framework;
 using OpenQA.Selenium;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ namespace Group13_AutomationTesting.src.Test
     public class BaseTest
     {
         protected IWebDriver driver;
-        protected string url = "https://sote-next-gen-hrm-front-end.vercel.app/";
+        protected string url = ConfigurationManager.AppSettings["URL"];
         protected string browser;
 
         public BaseTest(string browserName)

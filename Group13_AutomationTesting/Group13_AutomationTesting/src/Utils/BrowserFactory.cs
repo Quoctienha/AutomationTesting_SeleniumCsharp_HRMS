@@ -18,19 +18,19 @@ namespace Group13_AutomationTesting.src.Utils
         {
             IWebDriver driver;
             // Lấy đường dẫn thư mục Drivers tương đối với project
-            string driverPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Drivers");
-            Console.WriteLine(driverPath);
+            //string driverPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Drivers");
+            //Console.WriteLine(driverPath);
 
             switch (browserName)
             {
                 case "Edge":
-                    driver = new EdgeDriver(@"Copy full path .exe of the driver");
+                    driver = new EdgeDriver(@"src\Drivers\edgedriver_win64\msedgedriver.exe");
                     Drivers.Add("Edge", driver);
                     break;
                 
                 case "Chrome":
                 default:            
-                    driver = new ChromeDriver(@"Copy full path .exe of the driver");
+                    driver = new ChromeDriver(@"src\Drivers\chromedriver-win64\chromedriver.exe");
                     Drivers.Add("Chrome", driver);
                     break;
 
